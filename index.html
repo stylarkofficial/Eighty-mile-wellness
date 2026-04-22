@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eighty Mile Wellness</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5A800;
+    --dark: #1A1D24;
+    --slate: #2C3140;
+    --white: #F7F5F0;
+    --text-muted: #8A8F9E;
+    --accent: #F5A800;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 60px;
+    background: linear-gradient(to bottom, rgba(26,29,36,0.98), transparent);
+    transition: padding 0.4s ease;
+  }
+  nav.scrolled {
+    padding: 16px 60px;
+    background: rgba(26,29,36,0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,168,0,0.1);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 44px; height: 44px;
+    background: var(--gold);
+    display: grid;
+    place-items: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--dark);
+    letter-spacing: 0.5px;
+  }
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .logo-img {
+  height: 50px;   /* adjust size */
+  width: auto;
+  object-fit: contain;
+}
+  .logo-sub { font-size: 10px; letter-spacing: 3px; color: var(--gold); font-family: 'DM Sans', sans-serif; }
+
+  .nav-links { display: flex; gap: 36px; align-items: center; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark) !important;
+    padding: 10px 24px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1px !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: #e09800 !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: -1px;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-subtitle {
+    margin-top: 28px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 400px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-actions {
+    margin-top: 44px;
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.65s forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 14px 32px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(245,168,0,0.3); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: none;
+    transition: border-color 0.3s, color 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--dark) 0%, transparent 50%);
+    z-index: 1;
+  }
+  .hero-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+  }
+  .hero-stat-bar {
+    position: absolute;
+    bottom: 60px; left: 60px;
+    display: flex;
+    gap: 48px;
+    z-index: 3;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .hero-geo {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(245,168,0,0.15);
+    border-radius: 50%;
+    z-index: 1;
+    animation: spin 30s linear infinite;
+  }
+  .hero-geo::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(245,168,0,0.08);
+    border-radius: 50%;
+  }
+  @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--gold);
+    padding: 16px 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--dark);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .marquee-item::after {
+    content: '✦';
+    font-size: 10px;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  section { padding: 120px 60px; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -0.5px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--slate); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    filter: grayscale(20%);
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 28px;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .about-badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+  }
+  .about-badge-text { font-size: 11px; letter-spacing: 1px; font-weight: 500; }
+  .about-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(247,245,240,0.75);
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .feature-chip {
+    border: 1px solid rgba(245,168,0,0.25);
+    padding: 14px 20px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--gold);
+    transition: background 0.3s;
+  }
+  .feature-chip:hover { background: rgba(245,168,0,0.08); }
+
+  /* WHY */
+  .why { background: var(--dark); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    background: rgba(255,255,255,0.04);
+  }
+  .why-card {
+    background: var(--dark);
+    padding: 52px 48px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .why-card:hover { background: var(--slate); }
+  .why-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--gold);
+    transition: width 0.5s;
+  }
+  .why-card:hover::before { width: 100%; }
+  .why-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(245,168,0,0.08);
+    line-height: 1;
+    margin-bottom: -16px;
+  }
+  .why-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .why-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+
+  /* APPROACH */
+  .approach { background: var(--slate); }
+  .approach-list { margin-top: 60px; }
+  .approach-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 160px;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    cursor: none;
+    transition: padding-left 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .approach-item:hover { padding-left: 16px; }
+  .approach-item::after {
+    content: '→';
+    position: absolute;
+    right: 0;
+    font-size: 24px;
+    color: var(--gold);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s;
+  }
+  .approach-item:hover::after { opacity: 1; transform: translateX(0); }
+  .approach-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(245,168,0,0.25);
+  }
+  .approach-content h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+  }
+  .approach-item:hover .approach-content h3 { color: var(--gold); }
+  .approach-content p { font-size: 14px; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+  .approach-benefit {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: right;
+    line-height: 1.6;
+    opacity: 0.7;
+  }
+
+  /* PROGRAMS */
+  .programs { background: var(--dark); }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 60px;
+  }
+  .program-card {
+    background: var(--slate);
+    padding: 52px 48px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s;
+  }
+  .program-card:hover { transform: translateY(-6px); }
+  .program-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gold);
+  }
+  .program-icon {
+    width: 56px; height: 56px;
+    background: rgba(245,168,0,0.1);
+    border: 1px solid rgba(245,168,0,0.2);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin-bottom: 28px;
+  }
+  .program-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: var(--gold);
+  }
+  .program-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 28px; font-weight: 300; }
+  .program-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .meta-tag {
+    background: rgba(245,168,0,0.08);
+    border: 1px solid rgba(245,168,0,0.15);
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* MODALITIES */
+  .modalities { background: var(--slate); }
+  .mod-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+  }
+  .mod-card {
+    background: var(--dark);
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.4s;
+    border: 1px solid transparent;
+  }
+  .mod-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    background: rgba(245,168,0,0.04);
+  }
+  .mod-icon { font-size: 32px; margin-bottom: 16px; }
+  .mod-card h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--gold);
+  }
+  .mod-card p { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* OUTCOMES */
+  .outcomes { background: var(--gold); }
+  .outcomes .section-label { color: var(--dark); }
+  .outcomes .section-label::before { background: var(--dark); }
+  .outcomes .section-title { color: var(--dark); }
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+  }
+  .outcome-group h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--dark);
+    margin-bottom: 24px;
+    font-style: italic;
+    padding-bottom: 16px;
+    border-bottom: 2px solid rgba(26,29,36,0.2);
+  }
+  .outcome-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .outcome-check {
+    width: 28px; height: 28px;
+    background: var(--dark);
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .outcome-item span {
+    font-size: 16px;
+    color: var(--dark);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* CONTACT */
+  .contact { background: var(--dark); position: relative; overflow: hidden; }
+  .contact::before {
+    content: 'EM';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 400px;
+    color: rgba(245,168,0,0.03);
+    line-height: 1;
+    user-select: none;
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-left p {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin: 28px 0 40px;
+    font-weight: 300;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 24px; }
+  .contact-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: rgba(245,168,0,0.1);
+    border: 1px solid rgba(245,168,0,0.2);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .contact-info h4 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .contact-info p, .contact-info a {
+    font-size: 15px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-info a:hover { color: var(--white); }
+  .contact-form { }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--slate);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: var(--white);
+    padding: 14px 20px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--slate); }
+  .locations {
+    margin-top: 60px;
+    padding-top: 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .locations h4 {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .location-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .location-chip {
+    background: var(--slate);
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: rgba(0,0,0,0.5);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  footer p { font-size: 13px; color: var(--text-muted); }
+  footer a { color: var(--gold); text-decoration: none; font-size: 13px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile menu */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; background: none; border: none; }
+  .hamburger span { width: 28px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 20px 32px; }
+    section { padding: 80px 32px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 140px 32px 60px; }
+    .hero-right { height: 400px; }
+    .hero-stat-bar { left: 32px; bottom: 32px; gap: 32px; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .about-badge { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .mod-grid { grid-template-columns: repeat(3, 1fr); }
+    .outcomes-grid { grid-template-columns: 1fr; gap: 40px; }
+    .approach-item { grid-template-columns: 60px 1fr; }
+    .approach-benefit { display: none; }
+    nav.scrolled { padding: 16px 32px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--dark); justify-content: center; align-items: center; gap: 32px; }
+    .nav-links.open a { font-size: 18px; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    .mod-grid { grid-template-columns: 1fr 1fr; }
+    .hero-title { font-size: 56px; }
+    .hero-actions { flex-direction: column; }
+    .about-features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+    <a href="#" class="nav-logo">
+        <img src="logo.png" class="logo-img">
+        <span class="logo-text">Eighty Mile</span>
+    </a>
+    
+  <!-- <a href="#" class="nav-logo">
+    <div class="logo-mark">EM</div>
+    <div>
+      <div class="logo-text">EIGHTY MILE</div>
+      <div class="logo-sub">WELLNESS</div>
+    </div>
+  </a> -->
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#outcomes">Outcomes</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Employee Wellness & Engagement</div>
+    <h1 class="hero-title">
+      Transform<br><span>Stress</span><br>Into Power
+    </h1>
+    <p class="hero-subtitle">
+      Science-backed wellness programs that address stress at its root — the nervous system — building resilient, high-performing teams.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Your Program</a>
+      <a href="#approach" class="btn-ghost">Our Approach</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-geo"></div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80" alt="Team wellness" loading="eager" />
+  </div>
+  <div class="hero-stat-bar">
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Modalities</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Cities</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">30<span style="font-size:24px">min</span></div>
+      <div class="stat-label">Sessions</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">Stress Assessment</span>
+    <span class="marquee-item">Nervous System Literacy</span>
+    <span class="marquee-item">Breathwork</span>
+    <span class="marquee-item">Body Movement Therapy</span>
+    <span class="marquee-item">Psychological Flexibility</span>
+    <span class="marquee-item">Somatic Experiencing</span>
+    <span class="marquee-item">Art Therapy</span>
+    <span class="marquee-item">EFT Tapping</span>
+    <span class="marquee-item">Stress Assessment</span>
+    <span class="marquee-item">Nervous System Literacy</span>
+    <span class="marquee-item">Breathwork</span>
+    <span class="marquee-item">Body Movement Therapy</span>
+    <span class="marquee-item">Psychological Flexibility</span>
+    <span class="marquee-item">Somatic Experiencing</span>
+    <span class="marquee-item">Art Therapy</span>
+    <span class="marquee-item">EFT Tapping</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">We Go Deeper<br>Than Wellness</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Wellness" />
+      <div class="about-badge">
+        <div class="about-badge-num">100%</div>
+        <div class="about-badge-text">Science Based</div>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <p>Eighty Mile Wellness is focused on helping organizations improve employee well-being, reduce stress, and enhance overall workplace performance through structured, evidence-based programs.</p>
+      <p>Our programs address stress at its root — the nervous system — combining psychology with body-based techniques to ensure real and lasting impact. We don't do generic wellness. We do transformation.</p>
+      <div class="about-features">
+        <div class="feature-chip">Nervous System Focused</div>
+        <div class="feature-chip">Psychology + Body</div>
+        <div class="feature-chip">Measurable Results</div>
+        <div class="feature-chip">Flexible Delivery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY IT MATTERS -->
+<section class="why" id="why">
+  <div class="reveal">
+    <div class="section-label">Why It Matters</div>
+    <h2 class="section-title">The Cost Of<br>Ignoring Wellness</h2>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h3>Burnout is at an all-time high</h3>
+      <p>Modern workplaces are fast-paced and demanding. Employees face continuous pressure, deadlines, and mental fatigue that compounds over time without proper intervention.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h3>Low performance costs more than you think</h3>
+      <p>Unaddressed stress leads to reduced focus, poor collaboration, and high attrition. These downstream effects directly impact your bottom line and team culture.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h3>Traditional methods miss the mark</h3>
+      <p>Most wellness programs focus only on the mind. Stress is physiological — regulated by the nervous system. Without addressing the body, relief is temporary.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <h3>Wellness is a business necessity</h3>
+      <p>Organizations that invest in structured wellness programs experience higher productivity, improved retention, better collaboration, and a stronger workplace culture.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div class="reveal">
+    <div class="section-label">Our Method</div>
+    <h2 class="section-title">Five Pillars Of<br>Our Approach</h2>
+  </div>
+  <div class="approach-list">
+    <div class="approach-item reveal">
+      <div class="approach-num">01</div>
+      <div class="approach-content">
+        <h3>Stress Assessment</h3>
+        <p>Evaluates employee stress levels using structured diagnostic tools for early identification and targeted solutions with measurable tracking.</p>
+      </div>
+      <div class="approach-benefit">Early Identification<br>Targeted Solutions<br>Measurable Tracking</div>
+    </div>
+    <div class="approach-item reveal">
+      <div class="approach-num">02</div>
+      <div class="approach-content">
+        <h3>Nervous System Literacy</h3>
+        <p>Helps employees understand how their nervous system responds to stress and learn to regulate those responses consciously and effectively.</p>
+      </div>
+      <div class="approach-benefit">Emotional Control<br>Better Decisions<br>Self-Awareness</div>
+    </div>
+    <div class="approach-item reveal">
+      <div class="approach-num">03</div>
+      <div class="approach-content">
+        <h3>Psychological Flexibility</h3>
+        <p>Builds the mental adaptability needed to navigate dynamic, high-pressure work environments without compromising performance or wellbeing.</p>
+      </div>
+      <div class="approach-benefit">Increased Resilience<br>Stress Handling<br>Adaptability</div>
+    </div>
+    <div class="approach-item reveal">
+      <div class="approach-num">04</div>
+      <div class="approach-content">
+        <h3>Body Movement Therapy</h3>
+        <p>Releases stored physical stress through guided, intentional movement — improving energy, reducing fatigue, and reconnecting mind and body.</p>
+      </div>
+      <div class="approach-benefit">Improved Energy<br>Reduced Fatigue<br>Mind-Body Balance</div>
+    </div>
+    <div class="approach-item reveal">
+      <div class="approach-num">05</div>
+      <div class="approach-content">
+        <h3>Breathwork Exercises</h3>
+        <p>Structured breathing techniques to regulate the stress response, sharpen concentration, and sustain peak performance under pressure.</p>
+      </div>
+      <div class="approach-benefit">Focus Enhancement<br>Stress Regulation<br>Clarity</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="reveal">
+    <div class="section-label">Programs</div>
+    <h2 class="section-title">Choose Your<br>Program Format</h2>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card reveal">
+      <div class="program-icon">🧠</div>
+      <h3>NeuroGym</h3>
+      <p>A 30-minute mental fitness session designed to regulate stress and improve focus through psychologist-led practices. Delivered live, regularly, and with measurable outcomes over time.</p>
+      <div class="program-meta">
+        <span class="meta-tag">30 Minutes</span>
+        <span class="meta-tag">Daily / 3x Weekly</span>
+        <span class="meta-tag">Online / Onsite</span>
+        <span class="meta-tag">Hybrid</span>
+      </div>
+    </div>
+    <div class="program-card reveal">
+      <div class="program-icon">🔄</div>
+      <h3>Neuro Reset Retreat</h3>
+      <p>A 2–3 day immersive offsite experience for deep stress recovery and nervous system reset. Led by registered psychologists, ideal for leadership and high-burnout teams.</p>
+      <div class="program-meta">
+        <span class="meta-tag">2–3 Days</span>
+        <span class="meta-tag">Offsite</span>
+        <span class="meta-tag">Psychologist Led</span>
+        <span class="meta-tag">Leadership</span>
+      </div>
+    </div>
+  </div>
+  <!-- Timeline for NeuroGym -->
+  <div class="reveal" style="margin-top:48px; background:var(--slate); padding:48px;">
+    <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;">NeuroGym Outcomes Timeline</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(255,255,255,0.04);">
+      <div style="background:var(--slate);padding:32px 28px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);">Week 1–2</div>
+        <div style="font-size:14px;color:var(--text-muted);margin-top:8px;line-height:1.6;">Immediate stress reduction</div>
+      </div>
+      <div style="background:var(--slate);padding:32px 28px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);">Week 3–4</div>
+        <div style="font-size:14px;color:var(--text-muted);margin-top:8px;line-height:1.6;">Better awareness of triggers</div>
+      </div>
+      <div style="background:var(--slate);padding:32px 28px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);">Month 2–3</div>
+        <div style="font-size:14px;color:var(--text-muted);margin-top:8px;line-height:1.6;">Improved focus & resilience</div>
+      </div>
+      <div style="background:var(--slate);padding:32px 28px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);">Month 4+</div>
+        <div style="font-size:14px;color:var(--text-muted);margin-top:8px;line-height:1.6;">Stronger team culture & retention</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODALITIES -->
+<section class="modalities" id="modalities">
+  <div class="reveal">
+    <div class="section-label">Therapeutic Tools</div>
+    <h2 class="section-title">Our Modalities</h2>
+  </div>
+  <div class="mod-grid reveal">
+    <div class="mod-card">
+      <div class="mod-icon">🎭</div>
+      <h4>DMT</h4>
+      <p>Movement-based stress release. Improves mood & team connection.</p>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">👆</div>
+      <h4>EFT</h4>
+      <p>Emotional tapping for balance. Reduces anxiety & sharpens focus.</p>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">🌊</div>
+      <h4>TRE</h4>
+      <p>Releases deep body tension. Enhances relaxation & recovery.</p>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">🎨</div>
+      <h4>Art Therapy</h4>
+      <p>Creative emotional expression. Reduces stress & builds self-awareness.</p>
+    </div>
+    <div class="mod-card">
+      <div class="mod-icon">🧬</div>
+      <h4>Somatic</h4>
+      <p>Nervous system regulation. Improves stability & resilience.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes" id="outcomes">
+  <div class="reveal">
+    <div class="section-label">Results</div>
+    <h2 class="section-title">What You Can Expect</h2>
+  </div>
+  <div class="outcomes-grid">
+    <div class="outcome-group reveal">
+      <h3>For Employees</h3>
+      <div class="outcome-item">
+        <div class="outcome-check">✓</div>
+        <span>Reduced stress and burnout</span>
+      </div>
+      <div class="outcome-item">
+        <div class="outcome-check">✓</div>
+        <span>Improved focus and mental clarity</span>
+      </div>
+      <div class="outcome-item">
+        <div class="outcome-check">✓</div>
+        <span>Better emotional balance</span>
+      </div>
+      <div class="outcome-item">
+        <div class="outcome-check">✓</div>
+        <span>Higher energy levels throughout the day</span>
+      </div>
+    </div>
+    <div class="outcome-group reveal">
+      <h3>For Organizations</h3>
+      <div class="outcome-item">
+        <div class="outcome-check">✓</div>
+        <span>Increased productivity and efficiency</span>
+      </div>
+      <div class="outcome-item">
+        <div class="outcome-check">✓</div>
+        <span>Reduced absenteeism</span>
+      </div>
+      <div class="outcome-item">
+        <div class="outcome-check">✓</div>
+        <span>Better employee retention</span>
+      </div>
+      <div class="outcome-item">
+        <div class="outcome-check">✓</div>
+        <span>Stronger, more resilient workplace culture</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="section-label">Let's Talk</div>
+      <h2 class="section-title">Build Healthier<br>Teams Today</h2>
+      <p>Whether you're a startup or an enterprise, we'll design a wellness program that works for your team's unique needs and goals.</p>
+      <div class="contact-details">
+        <div class="contact-row">
+          <div class="contact-icon">📱</div>
+          <div class="contact-info">
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/919551758115">+91 9551758115</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-info">
+            <h4>Website</h4>
+            <a href="https://wellness.eightymile.co" target="_blank">www.wellness.eightymile.co</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-info">
+            <h4>Email</h4>
+            <a href="mailto:contact@eightymile.co">contact@eightymile.co</a>
+          </div>
+        </div>
+      </div>
+      <div class="locations">
+        <h4>Locations</h4>
+        <div class="location-chips">
+          <span class="location-chip">Chennai</span>
+          <span class="location-chip">Coimbatore</span>
+          <span class="location-chip">Bangalore</span>
+          <span class="location-chip">Hyderabad</span>
+          <span class="location-chip">UAE</span>
+          <span class="location-chip">UK</span>
+          <span class="location-chip">Germany</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Full name" />
+      </div>
+      <div class="form-group">
+        <label>Company / Organization</label>
+        <input type="text" placeholder="Company name" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@company.com" />
+      </div>
+      <div class="form-group">
+        <label>Program Interest</label>
+        <select>
+          <option value="">Select a program</option>
+          <option>NeuroGym (Regular Sessions)</option>
+          <option>Neuro Reset Retreat</option>
+          <option>Custom Corporate Program</option>
+          <option>Stress Assessment Only</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="4" placeholder="Tell us about your team and what you're looking for..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:16px;" onclick="handleSubmit()">Send Message</button>
+      <p id="formMsg" style="margin-top:12px;font-size:13px;color:var(--gold);display:none;">✓ Thank you! We'll be in touch shortly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Eighty Mile Wellness. All rights reserved.</p>
+  <a href="https://wellness.eightymile.co" target="_blank">wellness.eightymile.co</a>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a,button,.approach-item,.program-card,.mod-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; ring.style.opacity = '0'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.opacity = '0.5'; });
+  });
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  ham.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit() {
+    const msg = document.getElementById('formMsg');
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 4000);
+  }
+
+  // Counter animation
+  function animateCounter(el, target, suffix='') {
+    let count = 0;
+    const step = target / 60;
+    const interval = setInterval(() => {
+      count = Math.min(count + step, target);
+      el.textContent = Math.floor(count) + suffix;
+      if (count >= target) clearInterval(interval);
+    }, 20);
+  }
+</script>
+</body>
+</html>
